@@ -20,7 +20,7 @@
 import Link from "next/link";
 import { GlobeMark } from "@/components/karibu/GlobeMark";
 import { useSocialLinks } from "@/contexts/SocialLinksContext";
-import { NewTabNote, WRAP } from "@/components/karibu/kit";
+import { BeadBand, KenyaMap, NewTabNote, WRAP } from "@/components/karibu/kit";
 import { SITE_SELF_DESCRIPTION } from "@/lib/constants";
 import { KaribuNewsletterForm } from "@/components/karibu/KaribuNewsletterForm";
 import { FOOTER_EXPLORE, FOOTER_GET_INVOLVED, type FooterLink } from "@/components/karibu/footer-links";
@@ -41,7 +41,13 @@ export function KaribuFooter() {
   ].filter((social): social is { label: string; href: string } => Boolean(social.href));
 
   return (
-    <footer className="border-t border-sand bg-paper-alt [body:has([data-closing-band])_&]:border-t-0">
+    <footer className="relative isolate overflow-hidden border-t border-sand bg-paper-alt [body:has([data-closing-band])_&]:border-t-0">
+      <BeadBand />
+      <KenyaMap
+        label={false}
+        stroke="var(--clay)"
+        className="pointer-events-none absolute -right-10 top-10 -z-10 hidden h-[320px] w-auto opacity-[0.14] lg:block [&_text]:hidden"
+      />
       <div
         className={`${WRAP} flex flex-col gap-5 pb-[calc(2rem+var(--spacing-tabs)+env(safe-area-inset-bottom))] pt-8 [body:has([data-action-bar])_&]:pb-[calc(2rem+var(--spacing-tabs)+76px+env(safe-area-inset-bottom))] lg:grid lg:grid-cols-[minmax(340px,1.6fr)_2fr_1fr] lg:grid-rows-[auto_1fr_auto] lg:gap-x-12 lg:gap-y-8 lg:pb-10 lg:pt-14 lg:[body:has([data-action-bar])_&]:pb-10`}
       >

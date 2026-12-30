@@ -7,6 +7,7 @@
 
 import type { ReactNode } from "react";
 import styles from "../inner/Inner.module.css";
+import { BeadRing } from "./Patterns";
 import { Slab } from "./Slab";
 import { EYEBROW, LEAD, WRAP } from "./tokens";
 
@@ -25,7 +26,13 @@ interface MastheadProps {
 export function Masthead({ eyebrow, title, lead, media, flush = false, children }: MastheadProps) {
   const layout = media ? "grid items-center gap-10 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,1fr)] lg:gap-14" : "";
   return (
-    <header className={flush ? "" : `${WRAP} pb-10 pt-10 sm:pb-14 sm:pt-16`}>
+    <header className={flush ? "" : `${WRAP} relative isolate pb-10 pt-10 sm:pb-14 sm:pt-16`}>
+      {!flush && (
+        <BeadRing
+          size={420}
+          className={`pointer-events-none absolute -top-16 -z-10 opacity-[0.1] ${media ? "right-1/2 translate-x-1/2 lg:right-[42%]" : "right-0"}`}
+        />
+      )}
       <div data-hero-rise="" className={layout}>
         <div>
           {eyebrow && <p className={`${EYEBROW} mb-4`}>{eyebrow}</p>}

@@ -24,3 +24,4 @@ export { EventTicket } from "./EventTicket";
 export * from "./tokens";
 export * from "./event-format";
 export * from "./event-title";
+export { BeadBand, BeadRing, Contours, KenyaMap, KikoiRule } from "./Patterns";

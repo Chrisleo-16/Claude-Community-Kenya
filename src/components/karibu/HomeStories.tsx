@@ -92,7 +92,7 @@ export function HomeStories({ photos, entries = community }: Props) {
         </section>
       )}
       {voices.length > 0 && (
-        <section aria-labelledby="voices-title" className={styles.voices}>
+        <section aria-labelledby="voices-title" className={`${styles.voices} beads-field`}>
           <WaveEdge className="top-[-1px] rotate-180 text-paper" />
           <div className={WRAP}>
             <h2 className={styles.heading} id="voices-title">In their words</h2>

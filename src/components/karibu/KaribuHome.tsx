@@ -6,7 +6,7 @@ import type { PublicPhotos } from "@/lib/hidden-photos";
 import { formatDay, recapDate } from "@/lib/dates";
 import { isOnNow } from "@/lib/events/event-list";
 import { FaqAccordion } from "./FaqAccordion";
-import { BTN_GROUP, Button, SiteImage, Slab, SlabMotion, TYPE_LABEL, WRAP, eventDayMonth, splitEventTitle, splitTitleCity } from "./kit";
+import { BTN_GROUP, Button, KenyaMap, SiteImage, Slab, SlabMotion, TYPE_LABEL, WRAP, eventDayMonth, splitEventTitle, splitTitleCity } from "./kit";
 import { TYPE_LABELS } from "@/lib/showcase/constants";
 import { ReportCover } from "./ReportCover";
 import { PhotoFlag } from "./PhotoFlag";
@@ -209,6 +209,7 @@ function Calendar({ nextEvent, seasonLive, season, seasonDates, seasonHeld, last
         <h2 className={styles.heading} id="events-title">Meet in person</h2>
         <p className="mt-4 text-ink-soft">Try a tool at a workshop, build in a team at an Impact Lab or bring a question to Claude Conversations.</p>
         <More href="/events">All events</More>
+        <KenyaMap className={styles.map} fill="var(--paper-alt)" />
       </div>
       <div>
         {!nextEvent && <p className="mb-5 text-body text-ink-soft">{nextEvent === undefined

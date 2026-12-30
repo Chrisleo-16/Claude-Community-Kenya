@@ -62,6 +62,7 @@ export function KaribuHeader() {
                     }`}
                   >
                     {item.label}
+                    {active && <span aria-hidden="true" className="kikoi absolute inset-x-2.5 bottom-1 h-[3px] rounded-full xl:inset-x-3" />}
                     <NavPending href={item.href} label={item.label} />
                   </Link>
                 </li>
